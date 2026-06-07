@@ -1,0 +1,54 @@
+Class 09: Advanced Tailwind & Responsive Design
+📐 Theory
+1. Breakpoint System & Custom Breakpoints
+Tailwind uses a mobile-first responsive strategy. Unprefixed classes apply to all screens (starting from mobile), while a prefix like md: applies styles starting at that specific screen width and wider.
+
+How md: works: Writing class="w-full md:w-1/2" means the element takes up 100% width on small mobile screens by default, but once the screen hits the md threshold (768\text{px}), it changes to 50% width.
+
+Creating a custom 1200px breakpoint: You would add it inside your configuration file (tailwind.config.js):
+
+---JavaScript---
+
+
+
+
+
+2. Arbitrary Values vs. Configuration Extension
+Arbitrary Values: Writing code like w-[123px] or bg-[#bada55] using square brackets tells Tailwind to generate a one-off utility class on the fly.
+When to use them: Use arbitrary values for hyper-specific, rare layout needs (like fitting an exact legacy logo image size into a sidebar).
+When to extend the config instead: If you find yourself typing bg-[#bada55] on multiple components across your app, add it to your configuration file as a named theme token (like bg-brand-green) so you can update it in one place later.
+🛠️ Engineering Best Practice
+1. Configuring Dark Mode
+To support themeable colors cleanly while keeping CSS output minimal, configure Tailwind to use a CSS variable data-attribute approach.
+In your tailwind.config.js:
+
+
+---HTML---
+<section class="px-4 py-12 sm:px-8 md:py-24 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-8">
+  <div class="text-center md:text-left md:w-1/2">
+    <h1 class="text-3xl sm:text-4xl lg:text-6xl font-extrabold">Next-Gen SaaS Startup</h1>
+  </div>
+</section>
+
+<section class="p-4 sm:p-8 bg-gray-50">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="p-6 bg-white rounded-lg shadow">Feature 1</div>
+    <div class="p-6 bg-white rounded-lg shadow">Feature 2</div>
+    <div class="p-6 bg-white rounded-lg shadow">Feature 3</div>
+  </div>
+</section>
+
+<section class="p-4 sm:p-8 max-w-6xl mx-auto">
+  <div class="flex flex-col md:flex-row gap-8 justify-center items-stretch">
+    <div class="border p-6 rounded-lg flex-1">Basic</div>
+    <div class="border-2 border-blue-500 p-6 rounded-lg flex-1 relative">Pro</div>
+    <div class="border p-6 rounded-lg flex-1">Enterprise</div>
+  </div>
+</section>
+
+<footer class="border-t p-6 text-center sm:flex sm:justify-between sm:text-left text-sm text-gray-500">
+  <p>&copy; 2026 Startup Inc.</p>
+  <div class="mt-4 sm:mt-0 flex gap-4 justify-center">
+    <a href="#">Privacy</a><a href="#">Terms</a>
+  </div>
+</footer>

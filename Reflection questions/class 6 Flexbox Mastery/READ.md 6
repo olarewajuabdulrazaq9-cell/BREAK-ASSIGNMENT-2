@@ -1,0 +1,82 @@
+Class 06: Flexbox Mastery
+​📐 --Theory--
+
+
+​1. Flexbox Analogy (Passenger Van)
+​Imagine a passenger van (flex-container) carrying three boxes (flex-items):
+​flex-basis (The Original Size): The starting width of each box before they get into the van (e.g., "This suitcase is naturally 2 feet wide").
+​flex-grow (Stretching to fill empty space): If the van has extra empty legroom, who gets to stretch out? If Box A has a flex-grow: 2 and Box B has flex-grow: 1, Box A will greedily take up twice as much of the leftover empty space as Box B.
+​flex-shrink (Squeezing when tight): If the van is too small and crowded, who shrinks first? An item with flex-shrink: 2 will compress twice as much as an item with flex-shrink: 1 to prevent overflowing out of the van doors.
+
+
+​2. When align-items: stretch Fails
+​align-items: stretch is the default Flexbox behavior—it makes items stretch to fill the height of the container. However, it will not work if the flex-item has a hardcoded, specific height or max-height set on itself.
+
+--HTML--
+
+<div class="container">
+<div class="stretch-item">i will stretch</div>
+<div class="broken item">i wont stretch because of my height rule</div>
+</div>
+
+---CSS---
+
+.container{
+    display:flex;
+    align-items:stretch;
+    height:200px;
+}
+.stretched-item{
+    bacground:coral;
+
+}
+.broken-item{
+    background:lightgreen;
+    height:50px;
+}
+
+
+⚙️ Engineering Thinking
+​1. Navigation Bar Flexbox Solution
+​To keep the 5 menu items perfectly centered regardless of how wide the logo or sign-in button gets, we use nested flex containers:
+
+
+---HTML---
+
+<header class="insta-header">
+  <div class="insta-logo">Instagram</div>
+  <nav class="menu-items">
+    <span>🏠 Home</span>
+    <span>🔍 Search</span>
+    <span>🧭 Explore</span>
+  </nav>
+  <div class="hamburger">☰</div>
+</header>
+
+
+---CSS---
+
+.insta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+}
+
+.menu-items {
+  display: flex;
+  gap: 15px;
+}
+.hamburger {
+  display: none;
+}
+
+
+@media (max-width: 768px) {
+  .menu-items {
+    display: none;
+  }
+  .hamburger {
+    display: block;
+  }
+}

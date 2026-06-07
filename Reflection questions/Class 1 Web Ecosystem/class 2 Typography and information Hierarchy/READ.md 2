@@ -1,0 +1,38 @@
+--Diffrence between <em> and <i>
+
+<em>{emphasis}:used when you want to emhasize a word or phrase,which usually changes the meaning of the sentences.
+
+Examples "I really need to finish this assignment tonight."{stressing how urgent it is}.
+
+<i>{Italic}:used to the technical terms or word from another language,without adding extra emphasis or importance 
+
+---2---
+
+screen reader and special HTML Element 
+
+*<a>Anchor tag:screen readers annouce this as a "link" it allows users to jump quickly from link to link.
+
+*<button> :screen reader annoucethis as a button telling the user hat activating it will triger an action {like submitting a form or opening a menu} rather than taking them to a new page.
+
+*<nav>[Navigation]: the browser identifies this as a major navigatoin landmark.the screen reader lets users skip straight to the menu. it entirely to read the main content 
+
+
+---3---
+ARIA Labels Vs semantic Tags 
+Arial-Label is an attribute used to tell scren readers what an element is when the HTML itself doesnt work or mske it clear.
+
+* we make ue of ARIAL when you have an icons-only button with non text inside it.
+
+EXAMPLEs :the screen reader reads close modal insted of cross mark button 
+
+* When To Fix Your HTML Instead :when you use a generic tag like <div> Instead ot a button.
+
+​🧠 Product Thinking
+​1. API Technical Documentation Hierarchy
+​For developers scanning quickly, information must be structured logically from general to highly specific:
+​<h1> (The Main Topic): The name of the API endpoint.
+​Content Example: Payment Gateway API
+​<h2> (Major Sections): The high-level categories a developer needs to look for.
+​Content Example: Authentication, Create a Charge, Webhooks
+​<h3> (Sub-sections/Details): The specific technical breakdowns inside a mojor section 
+

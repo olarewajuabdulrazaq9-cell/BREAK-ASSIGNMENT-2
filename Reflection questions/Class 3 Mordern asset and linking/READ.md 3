@@ -1,0 +1,30 @@
+Class 03: Modern Assets & Linking
+​ ---Theory---
+
+
+​1. Optimizing a 5 MB PNG Hero Image (2026 Strategy)
+​A 5 MB image will make a website incredibly slow. Here is how to fix it:
+​Step 1: Convert the Format. Convert the PNG to AVIF or WebP. These modern formats compress images to a fraction of a PNG's size while keeping the quality incredibly sharp.
+​Step 2: Resize the Dimensions. A hero image doesn't need to be 6000 pixels wide. Resize it to a max desktop width (e.g., 2000px or 2560px) using tools like Squoosh app or Photoshop.
+​Step 3: Compress. Run it through a compression tool to remove invisible metadata.
+​Step 4: Implement in HTML. Use the <picture> tag so the browser can serve the best format available.
+
+
+​2. ---Understanding srcset---
+​The srcset attribute allows you to provide a list of different-sized versions of the same image. The browser automatically picks and downloads the best size based on the user's screen size.
+​Mobile Scenario: Imagine a user on a small smartphone with a weak 3G data connection. Without srcset, their phone is forced to download a massive desktop-sized image, wasting their mobile data and making the page load incredibly slowly. With srcset, the phone downloads a lightweight, small version of the image instantly.
+​
+
+3. ---Why rel="noopener" matters (Explained simply)
+​When you use target="_blank", you open a link in a new tab.
+​The Danger: Without rel="noopener", the new tab gains a back-door access link to your original tab (via JavaScript using window.opener).
+​The Simple Analogy: Imagine you open a door to let a guest into a new room (target="_blank"), but you accidentally hand them a master key that lets them sneak back into your main house. A malicious website could use that key to secretly change your original tab into a fake login screen (phishing attack) without you noticing. rel="noopener" safely locks that back door.
+
+​⚙️ ---Engineering Thinking---
+
+​1. Optimization Strategy for 50 Product Images
+​To load 50 product images efficiently without crashing performance:
+​Lazy Loading: Add loading="lazy" to all images below the initial view. The browser will only download them as the user scrolls down to them.
+​Format Choice: Convert all images to WebP for small file sizes.
+​CDN (Content Delivery Network): Host images on a CDN (like Cloudinary or AWS S3). This delivers images from servers physically closest to the user, making them load much faster.
+​Responsive Sizing: Use srcset so mobile users get small file sizes, and desktop users get high-res images.

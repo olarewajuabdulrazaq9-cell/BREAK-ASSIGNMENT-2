@@ -1,0 +1,39 @@
+​Class 08: Tailwind CSS Fundamentals
+​📐 Theory
+​1. The "Utility-First" Philosophy
+​Traditional CSS uses component-based classes where you write styles inside a custom class name (e.g., .card { background: white; border-radius: 8px; padding: 16px; }).
+​Tailwind uses a utility-first approach. Instead of inventing class names, you apply single-purpose, pre-made building block classes directly into your HTML (e.g., class="bg-white rounded-lg p-4").
+​Why the creator chose this: It stops you from constantly wasting time inventing arbitrary class names (like .card-container-inner-wrapper), keeps you from writing duplicate CSS code, and allows you to build unique designs without leaving your HTML file.
+​2. What is the JIT (Just-In-Time) Compiler?
+​Tailwind has thousands of utility classes. If your website shipped all of them to your users, the CSS file would be massive.
+​The JIT compiler watches your HTML code dynamically as you write it. It scans the files, detects exactly which classes you actually used (like p-4 and text-red-500), and builds a tiny, custom CSS file containing only those specific styles.
+​Effect on production: It reduces your production CSS file size dramatically, often shrinking it down to a tiny, incredibly fast-loading file under 10KB.
+​🧠 Product Thinking
+​1. Addressing the "Ugly HTML" Complaint
+​If a teammate complains that Tailwind makes HTML look chaotic, here is how you can gently counter their point:
+​Readability: While the HTML class string looks long at first, it tells you exactly what the element looks like instantly. You don't have to keep splitting your screen to look at a separate .css file to see what .submit-wrapper is doing.
+​Maintainability: With global CSS, deleting a class can unexpectedly break something on another page. With Tailwind, changing a class only affects that specific element. It makes deleting or refactoring completely risk-free.
+​Consistency: Tailwind forces the team to use a strict system of design tokens (preset colors, padding scales, and font sizes). No one will accidentally use padding: 15px on one card and padding: 17px on another; everyone uses p-4.
+​Performance: Instead of your CSS file growing continuously larger as your website adds new pages, your CSS file size hits a small maximum ceiling and stops growing completely.
+​⚙️ Engineering Thinking
+​1. Tailwind Card Component States
+​Here is how you would structure a flexible card that changes appearance depending on its context using Tailwind's utility states:
+
+---HTML---
+
+<div class="p-6 bg-white border border-gray-200 rounded-xl">
+  <h3 class="text-lg font-bold text-gray-900">Standard Plan</h3>
+  <p class="text-sm text-gray-500 mt-2">Perfect for hobbyists.</p>
+</div>
+
+<div class="p-6 bg-white border border-gray-200 rounded-xl transition duration-300 transform hover:-translate-y-1 hover:shadow-lg">
+  <h3 class="text-lg font-bold text-gray-900">Interactive Plan</h3>
+  <p class="text-sm text-gray-500 mt-2">Hover over me to see me lift up.</p>
+</div>
+
+<div class="p-8 bg-white border-2 border-blue-500 rounded-xl shadow-md scale-105">
+  <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">MOST POPULAR</span>
+  <h3 class="text-xl font-bold text-gray-900 mt-2">Pro Plan</h3>
+  <p class="text-base text-gray-600 mt-2">Our best features for scaling teams.</p>
+</div>
+

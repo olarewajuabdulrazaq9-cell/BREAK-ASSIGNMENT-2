@@ -1,0 +1,43 @@
+Class 05: The CSS Engine — Box Model & Specificity
+​
+📐-- Theory--
+
+​1. The CSS Box Model & Margin Collapse
+​The CSS Box Model treats every HTML element as a rectangular box consisting of four layers.
+​Content: The actual text or image.
+​Padding: Clear space inside the element, around the content.
+​Border: A line wrapping around the padding and content.
+​Margin: Clear space outside the border, separating it from other elements.
+​The Space Dilemma: If one div has margin-bottom: 20px and the one below it has margin-top: 30px, the total space between them is 30px (not 50px).
+​Why? This is called Margin Collapse. In CSS, vertical margins of adjacent blocks collapse into a single margin equal to the larger of the two margins.
+
+
+​2. CSS Specificity Hierarchy
+​Specificity is a scoring system browsers use to decide which CSS rule wins when multiple rules target the same element. Think of it as a scoreboard: (IDs, Classes, Tags).
+​nav a.active
+
+
+​1 Class (.active), 2 Tags (nav, a) \rightarrow Score: (0, 1, 2)
+​.header nav ul li a
+​
+1 Class (.header), 4 Tags (nav, ul, li, a) \rightarrow Score: (0, 1, 4)
+​.nav-links a
+
+​1 Class (.nav-links), 1 Tag (a) \rightarrow Score: (0, 1, 1)
+​The Winner: .header nav ul li a wins. While all three have exactly 1 class, this selector wins because it has the highest number of matching element tags (4 tags vs 2 and 1).
+
+
+​3. What is the "Cascade"?
+​The "Cascade" is the process CSS uses to resolve conflicting styles. It looks at source order: if two rules have the same specificity, the one written last wins.
+​Scenario where it saves you writing CSS: Imagine styling a website button. Instead of creating an entirely new class like .danger-button from scratch with 15 lines of code, you can just write your base .btn styles once, and then write a .btn.danger rule below it to override only the background color.
+​⚙️ Engineering Thinking
+
+​1. The Unexpected Extra Width (box-sizing)
+​What's happening: By default, browsers use box-sizing: content-box. This means if you set an element's width to 200px and add 18px of padding to both sides, the browser calculates the total width as 200 + 18 + 18 = 236\text{px}.
+​The Fix: Use box-sizing: border-box. This forces the browser to include padding and borders inside the width you specified. A 200px wide box stays 200px wide.
+
+​2. CSS-Only Box Model Visual Example,
+ 
+ HTML
+ <div class="box content-box">content-box</div>
+ <div clas="box border -box">boeder-box </div>

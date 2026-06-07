@@ -1,0 +1,28 @@
+Class 10: Memory & Variables
+📐 Theory
+1. Difference between let, const, and variable
+
+Feature var let const
+Scope Function scope (ignores { } blocks) Block scope (restricted inside { }) Block scope (restricted inside { })
+Hoisting Hoisted, initialized as undefined Hoisted, uninitialized (Dead Zone) Hoisted, uninitialized (Dead Zone)
+Reassignment Yes Yes No
+
+Why const does not prevent mutation of objects/arrays: When you assign an object or array to a variable, the variable doesn't actually hold the data value inside itself. Instead, it holds a reference pointer (a memory address link) pointing to where that data sits in the heap. const locks that pointer reference from being reassigned to a completely new address, but it does not stop you from modifying the properties inside the object or item elements inside the array.
+2. What is the Temporal Dead Zone (TDZ)?
+The TDZ is the period of time from the start of a code block until the moment a let or const variable is officially declared in the code line order. During this zone, trying to access the variable results in a crash (ReferenceError).
+
+---JavaScript---
+
+
+
+
+
+
+
+3. Stack vs. Heap Memory Drawing
+The engine splits memory into two allocation chambers:
+The Stack: Keeps simple primitive values and execution frames. Fast access.
+The Heap: A large unstructured space holding complex reference items like arrays and objects.
+Memory Tracking Layout for the code snippet:
+
+

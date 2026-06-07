@@ -1,0 +1,80 @@
+Class 07: CSS Grid & Layout Complexity
+📐 ---Theory---
+
+
+1. When to Choose CSS Grid over Flexbox
+While Flexbox is meant for one-dimensional layouts (a single row or a single column), CSS Grid is designed for two-dimensional layouts (rows and columns simultaneously).
+Three scenarios where Grid is superior:
+A Photo Gallery: Aligning items perfectly in columns and uniform rows simultaneously.
+Dashboard Layouts: Where you have fixed sidebars, a top header, and varying sized widget panels below.
+Magazine/News Layouts: Cards that span multiple columns and multiple rows down.
+
+
+2. grid-template-areas vs grid-template-columns
+grid-template-columns defines your grid purely by sizes (e.g., 200px 1fr 200px). It forces you to mentally visualize where elements go.
+grid-template-areas allows you to visually name sections of your grid layout using strings.
+When it makes sense to use it: It's best used for major website layouts because changing the entire structure for mobile devices becomes incredibly readable and takes just a few lines of CSS code.
+⚙️ Engineering Thinking
+
+
+1. Magazine Layout
+ASCII Art Sketch:  
++------------------------------------------+
+|               Hero Article               |
++--------------------+---------------------+
+| Secondary Art 1    | Secondary Art 2     |
++--------------------+---------------------+
+|             Wide Bottom Article          |
++---------+------------+-------------------+
+| Small 1 | Small 2    | Small 3           |
++---------+------------+-------------------+
+
+
+.magazine-grid {
+  display: grid;
+  /* Creating a 6-column grid template for maximum flexibility */
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.hero {
+  grid-column: span 6; /* Takes full width */
+}
+
+.secondary-1 {
+  grid-column: span 3; /* Spans half width */
+}
+.secondary-2 {
+  grid-column: span 3; /* Spans half width */
+}
+
+.wide-bottom {
+  grid-column: span 6; /* Full width */
+}
+
+.small-1, .small-2, .small-3 {
+  grid-column: span 2; /* 6 columns total / 3 items = span 2 each */
+}
+
+
+fr vs auto vs %:
+fr (Fractional Unit) splits up leftover free space dynamically while safely accounting for gaps.
+auto shrinks or expands the column size based entirely on the size of the content inside it.
+% is rigid. repeat(3, 33.33%) will break your layout if you add a CSS layout gap, causing elements to overflow.
+
+
+2. Media-Query-Free Responsive Dashboard
+You can build responsive layouts without media queries using CSS Grid's smart auto-placement functions:
+
+
+.dashboard {
+  display: grid;
+  /* auto-fit automatically squishes or wraps grid elements into rows without needing media queries */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+
+minmax(250px, 1fr): Tells the column: "You can grow as wide as you want (1fr), but if the browser window gets too small, never shrink narrower than 250px."
+auto-fit vs auto-fill: * auto-fit will stretch your existing items to completely fill all available empty space in a row.
+auto-fill will keep items at their minimum specified width and leave empty, blank space tracks at the end of the row if there aren't enough items to fill it.
